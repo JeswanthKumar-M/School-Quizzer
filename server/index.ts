@@ -101,15 +101,15 @@ export function createServer() {
   return { app, httpServer, io };
 }
 
-// Development server
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const PORT = process.env.PORT || 8080;
-  const { httpServer } = createServer();
+// // Development server
+// if (import.meta.url === `file://${process.argv[1]}`) {
+//   const PORT = process.env.PORT || 8080;
+//   const { httpServer } = createServer();
   
-  httpServer.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-    console.log(`📚 ster Interactive Quiz App`);
-    console.log(`👨‍🎓 Student login: student001 / password123`);
-    console.log(`👩‍🏫 Teacher login: teacher1 / admin123`);
-  });
-}
+//   httpServer.listen(PORT, () => {
+//     console.log(`🚀 Server running on http://localhost:${PORT}`);
+//     console.log(`📚 ster Interactive Quiz App`);
+//     console.log(`👨‍🎓 Student login: student001 / password123`);
+//     console.log(`👩‍🏫 Teacher login: teacher1 / admin123`);
+//   });
+// }
