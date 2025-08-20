@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Enhanced Theme with Perfect Readability
+   * Optimized for student accessibility and visual comfort
+  */
+  :root {
+    /* Light theme colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 220 70% 95%;
+    --accent-foreground: 220 70% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 220 70% 50%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 355.7 100% 97.3%;
+
+    --warning: 32 95% 44%;
+    --warning-foreground: 210 40% 98%;
+
+    --info: 204 94% 94%;
+    --info-foreground: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Optimized dark theme for maximum readability */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --success: 142 71% 55%;
+    --success-foreground: 144.9 80.4% 10%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 48 96% 89%;
+
+    --info: 199 89% 58%;
+    --info-foreground: 210 40% 98%;
+
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217.2 91.2% 59.8%;
+    --sidebar-primary-foreground: 222.2 84% 4.9%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/40 rounded-full;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/60;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/70;
+  }
+
+  /* Dark theme specific enhancements */
+  .dark {
+    color-scheme: dark;
+  }
+
+  /* Glass effect with better contrast */
+  .glass-effect {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-effect {
+    background-color: rgba(30, 41, 59, 0.95);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  /* Card enhancements with better readability */
+  .enhanced-card {
+    @apply transition-all duration-300 ease-in-out;
+    @apply hover:shadow-xl hover:scale-[1.02];
+  }
+
+  .dark .enhanced-card {
+    @apply bg-slate-800/90 border-slate-600/40;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  }
+
+  .dark .enhanced-card:hover {
+    @apply bg-slate-800/95 border-slate-500/50;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Button enhancements */
+  .btn-primary-enhanced {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700;
+    @apply text-white font-medium shadow-lg hover:shadow-xl;
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .dark .btn-primary-enhanced {
+    @apply from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600;
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+  }
+
+  .dark .btn-primary-enhanced:hover {
+    box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.5);
+  }
+
+  /* Navigation enhancements */
+  .nav-enhanced {
+    @apply backdrop-blur-sm bg-white/90 border-gray-200/50;
+  }
+
+  .dark .nav-enhanced {
+    @apply bg-slate-900/95 border-slate-700/60;
+  }
+
+  /* Text enhancements for maximum readability */
+  .text-enhanced {
+    @apply text-gray-900;
+  }
+
+  .dark .text-enhanced {
+    @apply text-gray-50;
+  }
+
+  .text-muted-enhanced {
+    @apply text-gray-600;
+  }
+
+  .dark .text-muted-enhanced {
+    @apply text-gray-300;
+  }
+
+  /* Success/Error color enhancements with better contrast */
+  .text-success {
+    color: hsl(var(--success));
+  }
+
+  .text-warning {
+    color: hsl(var(--warning));
+  }
+
+  .text-info {
+    color: hsl(var(--info));
+  }
+
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+
+  .bg-warning {
+    background-color: hsl(var(--warning));
+  }
+
+  .bg-info {
+    background-color: hsl(var(--info));
+  }
+
+  /* Improved background for quiz pages */
+  .quiz-bg {
+    @apply bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50;
+  }
+
+  .dark .quiz-bg {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 25%, #475569 50%, #64748b 75%, #475569 100%);
+    /* Removed animation for better readability */
+  }
+
+  /* Better contrast for form elements */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    @apply bg-slate-800/60 border-slate-600/50 text-gray-100;
+  }
+
+  .dark input:focus,
+  .dark textarea:focus,
+  .dark select:focus {
+    @apply bg-slate-800/80 border-slate-500/70;
+  }
+
+  /* Improved tab content visibility */
+  .dark .bg-blue-50 {
+    @apply bg-blue-900/30 text-blue-100;
+  }
+
+  .dark .text-blue-900 {
+    @apply text-blue-100;
+  }
+
+  .dark .text-blue-700 {
+    @apply text-blue-200;
+  }
+
+  .dark .text-blue-600 {
+    @apply text-blue-300;
+  }
+
+  .dark .bg-green-50 {
+    @apply bg-green-900/30 text-green-100;
+  }
+
+  .dark .text-green-900 {
+    @apply text-green-100;
+  }
+
+  .dark .text-green-700 {
+    @apply text-green-200;
+  }
+
+  .dark .text-green-600 {
+    @apply text-green-300;
+  }
+
+  /* Alert improvements */
+  .dark .alert {
+    @apply bg-slate-800/80 border-slate-600/50;
+  }
+
+  /* Badge improvements for better visibility */
+  .dark .badge {
+    @apply bg-slate-700/80 text-gray-200 border-slate-600/50;
+  }
+
+  /* Progress bar improvements */
+  .dark .progress {
+    @apply bg-slate-700/50;
+  }
+
+  /* Tooltip and popover improvements */
+  .dark .tooltip,
+  .dark .popover {
+    @apply bg-slate-800/95 border-slate-600/50 text-gray-100;
+  }
+
+  /* Enhanced quiz management styling */
+  .quiz-card {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .dark .quiz-card {
+    @apply bg-slate-800/60 border-slate-700/50 hover:bg-slate-700/60;
+  }
+
+  /* Better quiz option styling */
+  .quiz-option {
+    @apply transition-all duration-200 ease-in-out cursor-pointer;
+  }
+
+  .dark .quiz-option {
+    @apply border-slate-600 hover:border-slate-500 bg-slate-800/50 hover:bg-slate-700/60;
+  }
+
+  /* Tab enhancements */
+  .dark .tabs-list {
+    @apply bg-slate-800/80 border-slate-700/50;
+  }
+}
+
+/* Additional utilities for enhanced UX */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .transition-colors-enhanced {
+    transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  }
+
+  .dark-mode-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* High contrast utilities for important elements */
+  .high-contrast {
+    @apply text-gray-900 bg-white border-gray-300;
+  }
+
+  .dark .high-contrast {
+    @apply text-gray-50 bg-slate-800 border-slate-600;
+  }
+
+  /* Focus improvements for accessibility */
+  .focus-enhanced:focus {
+    @apply ring-2 ring-blue-500 ring-offset-2;
+  }
+
+  .dark .focus-enhanced:focus {
+    @apply ring-blue-400 ring-offset-slate-900;
+  }
+}
